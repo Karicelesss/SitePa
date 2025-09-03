@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicite Seu Orçamento - Seteeduca</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg,#FFF4DF 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 204, 102, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .navbar {
+            background-color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links li {
+            display: inline-block;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        /* Placeholder para logo quando não há imagem */
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #36c5f0;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 60px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .left-section {
+            flex: 1;
+            padding-right: 60px;
+            padding-top: 40px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .left-section h1 {
+            font-size: 52px;
+            font-weight: bold;
+            color: #2C2C2C;
+            margin-bottom: 35px;
+            line-height: 1.1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            background: linear-gradient(135deg, #2C2C2C 0%, #4A4A4A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .left-section p {
+            font-size: 18px;
+            color: #3A3A3A;
+            line-height: 1.7;
+            margin: 0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            font-weight: 500;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.1),
+                0 8px 30px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            width: 520px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #2C2C2C;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #E8ECF0;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #2C2C2C;
+            background: linear-gradient(135deg, #FAFBFC 0%, #F8F9FA 100%);
+            outline: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #36c5f0;
+            box-shadow: 
+                0 0 0 4px rgba(54, 197, 240, 0.1),
+                0 4px 12px rgba(54, 197, 240, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-group input:hover,
+        .form-group textarea:hover {
+            border-color: #D1D5DB;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .form-group textarea::placeholder {
+            color: #9CA3AF;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #36c5f0 0%, #1ba8d1 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(54, 197, 240, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(54, 197, 240, 0.4);
+            background: linear-gradient(135deg, #1ba8d1 0%, #1693b8 100%);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(54, 197, 240, 0.3);
+        }
+
+        /* Efeito de float label */
+        .form-group.focused label {
+            color: #36c5f0;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #FCD265 100%);
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            color: #2C2C2C;
+            font-weight: 500;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+        }
+
+        /* Animações */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Media Queries Responsivas */
+        @media (max-width: 1200px) {
+            .main-content {
+                padding: 60px;
+            }
+            
+            .left-section h1 {
+                font-size: 46px;
+            }
+            
+            .form-container {
+                width: 420px;
+                padding: 45px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 15px 30px;
+            }
+            
+            .main-content {
+                padding: 50px 40px;
+            }
+            
+            .left-section h1 {
+                font-size: 42px;
+            }
+            
+            .left-section p {
+                font-size: 17px;
+            }
+            
+            .form-container {
+                width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .main-content {
+                flex-direction: column;
+                padding: 40px 30px;
+                text-align: center;
+            }
+            
+            .left-section {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            
+            .left-section h1 {
+                font-size: 38px;
+            }
+            
+            .left-section p {
+                font-size: 16px;
+            }
+            
+            .form-container {
+                width: 100%;
+                max-width: 450px;
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .left-section h1 {
+                font-size: 32px;
+            }
+            
+            .left-section p {
+                font-size: 15px;
+            }
+            
+            .form-container {
+                padding: 35px 25px;
+            }
+            
+            .form-group input,
+            .form-group textarea {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="quem.html">Quem somos?</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        
+        <div class="logo">
+          
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="left-section">
+            <h1>Solicite Seu Orçamento</h1>
+            <p>Transforme a gestão da sua creche hoje mesmo! Preencha o formulário ao lado e receba uma proposta personalizada em até 24 horas.</p>
+        </div>
+
+        <div class="form-container">
+            <form>
+                <div class="form-group">
+                    <label for="nome-completo">Nome Completo</label>
+                    <input type="text" id="nome-completo" name="nome-completo">
+                </div>
+
+                <div class="form-group">
+                    <label for="nome-creche">Nome da Creche</label>
+                    <input type="text" id="nome-creche" name="nome-creche">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input type="tel" id="whatsapp" name="whatsapp">
+                </div>
+
+                <div class="form-group">
+                    <label for="necessidades">Conte-nos sobre sua creche</label>
+                    <textarea id="necessidades" name="necessidades" placeholder="Descreva suas principais necessidades e desafios..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Enviar Solicitação</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 Seteeduca. Todos os direitos reservados.
+    </div>
+
+    <script>
+        // Adicionar efeitos de foco nos campos
+        const formInputs = document.querySelectorAll('.form-group input, .form-group textarea');
+        
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>
